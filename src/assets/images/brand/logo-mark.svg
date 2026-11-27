@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="ada-gold" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#c38c2b"/>
+      <stop offset=".3" stop-color="#e5c25a"/>
+      <stop offset=".52" stop-color="#faf095"/>
+      <stop offset=".75" stop-color="#e3bd55"/>
+      <stop offset="1" stop-color="#c08a2a"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="49" fill="#231f1f"/>
+  <circle cx="50" cy="50" r="43" fill="url(#ada-gold)"/>
+  <circle cx="50" cy="50" r="35.5" fill="none" stroke="#231f1f" stroke-width="1.1"/>
+  <g fill="none" stroke="#231f1f">
+    <path d="M28.4 54.5 38.6 28.3 58.6 74.2" stroke-width="6.6" stroke-linejoin="bevel"/>
+    <path d="M31.4 46.6h15" stroke-width="4.6"/>
+    <path d="M43.4 40.2H60.5a9.9 9.9 0 0 1 0 19.8h-7.9" stroke-width="6.2"/>
+    <path d="M65.2 26.8 30.6 76" stroke-width="1.5"/>
+  </g>
+</svg>

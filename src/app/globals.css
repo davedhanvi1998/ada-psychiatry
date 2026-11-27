@@ -1,0 +1,138 @@
+/*
+ * Layer order: MUI's Emotion styles are emitted into the `mui` layer
+ * (see AppProviders, `enableCssLayer`) so Tailwind utilities always win.
+ */
+@layer theme, base, mui, components, utilities;
+@import "tailwindcss";
+
+/* ---------- Design tokens (sampled from the Figma files) ---------- */
+@theme {
+  --color-ink: #141414;
+  --color-muted: #525252; /* secondary copy */
+  --color-cream: #faf4e6; /* page background */
+  --color-sand: #f7eed9; /* alternate section background */
+  --color-sand-deep: #f3e4c2; /* hover tint on sand */
+  --color-tan: #e3c49b; /* decorative shapes */
+  --color-silver: #e5e5e5; /* photo backdrops */
+  --color-gold: #c18c2c; /* primary accent */
+  --color-gold-light: #deae37; /* outlines and dividers */
+  --color-gold-deep: #b9852a; /* gold behind white text (WCAG AA for large text) */
+  --color-gold-soft: #f3d36b; /* accents on dark backgrounds */
+  --color-gold-pale: #fdf48b; /* gradient highlight */
+  --color-goldenrod: #daa520; /* inline text links */
+
+  --font-serif: var(--font-abhaya), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Entrance for above-the-fold content: movement only, so it never delays paint. */
+  --animate-rise: rise 0.9s var(--ease-soft) both;
+
+  @keyframes rise {
+    from {
+      transform: translateY(18px);
+    }
+  }
+}
+
+:root {
+  --header-height: 64px;
+  --gradient-gold-sheen: linear-gradient(90deg, #c59231 0%, #fdf48b 50%, #c59231 100%);
+
+  @media (width >= 48rem) {
+    --header-height: 83px;
+  }
+}
+
+/* ---------- Utilities ---------- */
+
+/* Main content column on the home page (1140px design grid). */
+@utility container-site {
+  width: 100%;
+  max-width: calc(1140px + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Content column on treatment and condition pages (1182px in the designs). */
+@utility container-content {
+  width: 100%;
+  max-width: calc(1182px + 2.5rem);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+}
+
+/* Metallic gold fill for buttons; twice as wide so hover can slide the highlight. */
+@utility bg-gold-gradient {
+  background-image: linear-gradient(
+    90deg,
+    #c59231 0%,
+    #fdf48b 25%,
+    #c59231 50%,
+    #fdf48b 75%,
+    #c59231 100%
+  );
+  background-size: 200% 100%;
+  background-position: 0% 0%;
+}
+
+/* Single gold sheen for ribbons and small accents. */
+@utility bg-gold-sheen {
+  background-image: var(--gradient-gold-sheen);
+}
+
+/* Metallic gold text. Uses text-fill-color, not `color`, so it layers over `heading-section`. */
+@utility gold-text {
+  background-image: linear-gradient(100deg, #c18c2c 0%, #deae37 35%, #fbf08a 70%, #e2b84a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Section headings ("Our Services", "Meet The Founder", …). */
+@utility heading-section {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 1.4rem + 1.6vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+/* Long-form body copy on treatment and condition pages. */
+@utility text-body {
+  font-size: 17px;
+  line-height: 30px;
+  letter-spacing: 0.02em;
+
+  @media (width >= 48rem) {
+    font-size: 19px;
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchored sections clear of the sticky header. */
+    scroll-padding-top: calc(var(--header-height) + 16px);
+  }
+
+  body {
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-gold-pale);
+    color: var(--color-ink);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
